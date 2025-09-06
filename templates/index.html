@@ -1,0 +1,27 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Token Counter</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
+</head>
+<body>
+    <div class="container">
+        <h1>Token Counter</h1>
+        <div class="tokenizer-logic">
+            <p><strong>Tokenizer Logic:</strong> Tokens are calculated based on the number of words separated by a space. Multiple spaces between words are treated as a single separator.</p>
+        </div>
+        <form action="/" method="post">
+            <textarea name="text" rows="10" cols="50" placeholder="Enter your text here...">{{ input_text }}</textarea>
+            <br>
+            <button type="submit">Count Tokens</button>
+        </form>
+        {% if token_count is not none %}
+            <div class="result">
+                <h2>Token Count: {{ token_count }}</h2>
+            </div>
+        {% endif %}
+    </div>
+</body>
+</html>
